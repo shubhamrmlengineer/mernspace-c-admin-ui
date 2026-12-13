@@ -1,6 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import HomePage from './src/pages/HomePage';
-import LoginPage from "./src/login/login";
+import LoginPage from "./src/pages/login/login";
 
 export const router = createBrowserRouter([
     {
