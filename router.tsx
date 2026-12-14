@@ -3,25 +3,32 @@ import HomePage from "./src/pages/HomePage";
 import LoginPage from "./src/pages/login/login";
 import Dashboard from "./src/layouts/Dashboard";
 import NonAuth from "./src/layouts/NonAuth";
+import Root from "./src/layouts/Root";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <Dashboard />,
+    element: <Root />,
     children: [
       {
         path: "",
-        element: <HomePage />,
+        element: <Dashboard />,
+        children: [
+          {
+            path: "",
+            element: <HomePage />,
+          },
+        ],
       },
-    ],
-  },
-  {
-    path: "/auth",
-    element: <NonAuth />,
-    children: [
       {
-        path: "login",
-        element: <LoginPage />,
+        path: "/auth",
+        element: <NonAuth />,
+        children: [
+          {
+            path: "login",
+            element: <LoginPage />,
+          },
+        ],
       },
     ],
   },
