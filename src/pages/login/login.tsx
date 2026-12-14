@@ -15,8 +15,9 @@ import UserOutlined from "@ant-design/icons/UserOutlined";
 import Logo from "../../components/icons/Logo";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type { Credentials } from "../../types";
-import { login, self } from "../../http/api";
+import { login, self, logout } from "../../http/api";
 import { useAuthStore } from "../../store";
+import { usePermission } from "../../hooks/usePermission";
 
 const loginUser = async (credentials: Credentials) => {
   const { data } = await login(credentials);
@@ -30,7 +31,9 @@ const getSelf = async () => {
 
 function LoginPage() {
   // zustand state management
-  const { setUser } = useAuthStore();
+  const { setUser, logout: logoutFromStore } = useAuthStore();
+
+  const { isAllowed } = usePermission();
 
   // useQuery: Fetch or read data (GET).
   const { refetch } = useQuery({
@@ -46,7 +49,22 @@ function LoginPage() {
     mutationFn: loginUser,
     onSuccess: async () => {
       const selfData = await refetch();
+      // logout or redirect to client ui
+      // roles: admin manager customer
+      if (!isAllowed(selfData?.data)) {
+        logoutMutate();
+        return;
+      }
+
       setUser(selfData.data);
+    },
+  });
+
+  const { mutate: logoutMutate } = useMutation({
+    mutationKey: ["logout"],
+    mutationFn: logout,
+    onSuccess: async () => {
+      logoutFromStore();
     },
   });
 
