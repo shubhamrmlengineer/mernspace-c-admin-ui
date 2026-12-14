@@ -1,14 +1,28 @@
 import { createBrowserRouter } from "react-router-dom";
-import HomePage from './src/pages/HomePage';
+import HomePage from "./src/pages/HomePage";
 import LoginPage from "./src/pages/login/login";
+import Dashboard from "./src/layouts/Dashboard";
+import NonAuth from "./src/layouts/NonAuth";
 
 export const router = createBrowserRouter([
-    {
-        path:'/',
-        element:<HomePage/>
-    },
-    {
-         path:'/auth/login',
-        element:<LoginPage/> 
-    }
-])
+  {
+    path: "/",
+    element: <Dashboard />,
+    children: [
+      {
+        path: "",
+        element: <HomePage />,
+      },
+    ],
+  },
+  {
+    path: "/auth",
+    element: <NonAuth />,
+    children: [
+      {
+        path: "login",
+        element: <LoginPage />,
+      },
+    ],
+  },
+]);
