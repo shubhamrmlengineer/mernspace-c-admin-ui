@@ -4,6 +4,7 @@ import LoginPage from "./src/pages/login/login";
 import Dashboard from "./src/layouts/Dashboard";
 import NonAuth from "./src/layouts/NonAuth";
 import Root from "./src/layouts/Root";
+import User from "./src/pages/user/User";
 
 export const router = createBrowserRouter([
   {
@@ -17,6 +18,10 @@ export const router = createBrowserRouter([
           {
             path: "",
             element: <HomePage />,
+          },
+          {
+            path: "/users",
+            element: <User />,
           },
         ],
       },
