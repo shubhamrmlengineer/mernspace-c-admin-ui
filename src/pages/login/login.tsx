@@ -35,7 +35,7 @@ function LoginPage() {
 
   const { isAllowed } = usePermission();
 
-  // useQuery: Fetch or read data (GET).
+  // useQuery: (GET) Method.
   const { refetch } = useQuery({
     queryKey: ["self"],
     queryFn: getSelf,
@@ -43,7 +43,7 @@ function LoginPage() {
   });
 
   // login api
-  // useMutation: Create, update, or delete data (POST, PUT, PATCH, DELETE).
+  // useMutation: (POST, PUT, PATCH, DELETE) Method.
   const { mutate, isPending, isError, error } = useMutation({
     mutationKey: ["login"],
     mutationFn: loginUser,
